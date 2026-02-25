@@ -11,25 +11,19 @@ namespace CaiLog
     internal static class Logger
     {
         private static readonly StringBuilder LogCache = new ();
-        public static void Log(string log,PacketTypes packet, params object[] args)
+        public static void Log(string log, string tag, params object[] args)
         {
-            LogCache.AppendLine(string.Format("{0} - CaiLog: INFO：[{1}]{2}",
-                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),packet.ToString(), log.SFormat(args)));
-            
+            string currentTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+            LogCache.AppendLine($"{currentTime} - [CaiLog] INFO: [{tag}] {string.Format(log, args)}");
         }
 
-        public static void Log(string log, string className, params object[] args)
-        {
-            LogCache.AppendLine(string.Format("{0} - CaiLog: INFO：[{1}]{2}",
-                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture), className, log.SFormat(args)));
-
-        }
+        public static void Log(string log, PacketTypes packet, params object[] args) // 不重复写了 直接用c#神秘小特性（去看看inital提交写的什么石）
+            => Log(log, packet.ToString(), args);
 
         public static void Write()
         {
-            LogCache.Append(
-                $"{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)} - CaiLog: INFO：分段日志结束");
-            TShock.Log.Info("分段日志开始\n"+LogCache);
+            if (LogCache.Length == 0) return; // 如果这一分钟啥也没发生，就别写了，省得浪费资源（？
+            TShock.Log.Info(LogCache.ToString());
             LogCache.Clear();
         }
     }
