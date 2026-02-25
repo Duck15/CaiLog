@@ -1,0 +1,21 @@
+{
+    // 使用 IntelliSense 了解相关属性。
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "TShock Plugin Debug with SFE4.wld (Chinese)",
+            "type": "coreclr", // .NET Core 环境通常用这个
+            "request": "launch",
+            // 这里指向你测试服务器里的 TShock.Server.exe 路径
+            "program": "${workspaceFolder}/../TShockServer/TShock.Server.exe", 
+            "args": ["-lang", "7", "-world", "SFE4.wld"],
+            "cwd": "${workspaceFolder}/../TShockServer", // 这里的路径要切到服务器目录
+            "stopAtEntry": false,
+            "console": "integratedTerminal",
+            "preLaunchTask": "build_and_copy" // 关键：启动前自动编译搬运
+        }
+    ]
+}

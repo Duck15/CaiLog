@@ -1,0 +1,12 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build_and_copy",
+            "type": "shell",
+            "command": "dotnet build ; Copy-Item -Path './bin/Debug/net9.0/CaiLog.*' -Destination '../TShockServer/ServerPlugins/' -Force",
+            // 注意：上面的路径根据你实际的输出目录和 TShock 插件目录修改
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}
