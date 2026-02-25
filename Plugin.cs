@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using TerrariaApi.Server;
 using TShockAPI;
 using Microsoft.Xna.Framework;
@@ -13,13 +13,13 @@ namespace Platform
     public class Platform : TerrariaPlugin
     {
 
-        public override string Author => "Cai (物品来自GK)";
+        public override string Author => "Cai (物品来自GK) & 2409升级适配";
 
-        public override string Description => "数据包日志记录";
+        public override string Description => "详细的 数据包日志记录";
 
         public override string Name => "CaiLog";
 
-        public override Version Version => new(2025, 2, 1, 0);
+        public override Version Version => new(2026, 2, 25, 0);
 
         public Platform(Main game)
         : base(game)
@@ -72,10 +72,10 @@ namespace Platform
                         {
                             if (num < 58)
                             {
-                                if ((tSPlayer.TPlayer.inventory[num].netID != item.netID || num2 != tSPlayer.TPlayer.inventory[num].stack) && (tSPlayer.TPlayer.inventory[num].netID != item.netID))
+                                if ((tSPlayer.TPlayer.inventory[num].type != item.type || num2 != tSPlayer.TPlayer.inventory[num].stack) && (tSPlayer.TPlayer.inventory[num].type != item.type))
                                 {
 
-                                    Logger.Log("{0}({8},{9})修改背包第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.inventory[num].Name, tSPlayer.TPlayer.inventory[num].netID, tSPlayer.TPlayer.inventory[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                    Logger.Log("{0}({8},{9})修改背包第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.inventory[num].Name, tSPlayer.TPlayer.inventory[num].type, tSPlayer.TPlayer.inventory[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                 }
                             }
                             else
@@ -83,16 +83,16 @@ namespace Platform
                                 switch (num)
                                 {
                                     case 58:
-                                        if (tSPlayer.TPlayer.inventory[num].netID != item.netID || num2 != tSPlayer.TPlayer.inventory[num].stack)
+                                        if (tSPlayer.TPlayer.inventory[num].type != item.type || num2 != tSPlayer.TPlayer.inventory[num].stack)
                                         {
-                                            Logger.Log("{0}({7},{8})手持由{1}({2})×{3}变为{4}({5})×{6}", args.MsgID, tSPlayer.Name, tSPlayer.TPlayer.inventory[num].Name, tSPlayer.TPlayer.inventory[num].netID, tSPlayer.TPlayer.inventory[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
-                                            if (item.netID != 0)
+                                            Logger.Log("{0}({7},{8})手持由{1}({2})×{3}变为{4}({5})×{6}", args.MsgID, tSPlayer.Name, tSPlayer.TPlayer.inventory[num].Name, tSPlayer.TPlayer.inventory[num].type, tSPlayer.TPlayer.inventory[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                            if (item.type != 0)
                                             {
-                                                Logger.Log("{0}({4},{5})拿起手持{1}({2})×{3}", args.MsgID, tSPlayer.Name, item.Name, item.netID, item.stack, tSPlayer.TileX, tSPlayer.TileY);
+                                                Logger.Log("{0}({4},{5})拿起手持{1}({2})×{3}", args.MsgID, tSPlayer.Name, item.Name, item.type, item.stack, tSPlayer.TileX, tSPlayer.TileY);
                                             }
-                                            if (item.netID == 0)
+                                            if (item.type == 0)
                                             {
-                                                Logger.Log("{0}({4},{5})放下手持{1}({2})×{3}", args.MsgID, tSPlayer.Name, tSPlayer.TPlayer.inventory[num].Name, tSPlayer.TPlayer.inventory[num].netID, tSPlayer.TPlayer.inventory[num].stack, tSPlayer.TileX, tSPlayer.TileY);
+                                                Logger.Log("{0}({4},{5})放下手持{1}({2})×{3}", args.MsgID, tSPlayer.Name, tSPlayer.TPlayer.inventory[num].Name, tSPlayer.TPlayer.inventory[num].type, tSPlayer.TPlayer.inventory[num].stack, tSPlayer.TileX, tSPlayer.TileY);
                                             }
                                         }
                                         break;
@@ -117,27 +117,27 @@ namespace Platform
                                     case 77:
                                     case 78:
                                         num = (short)(num - 59);
-                                        if ((tSPlayer.TPlayer.armor[num].netID != item.netID || num2 != tSPlayer.TPlayer.armor[num].stack) && (tSPlayer.TPlayer.armor[num].netID != item.netID))
+                                        if ((tSPlayer.TPlayer.armor[num].type != item.type || num2 != tSPlayer.TPlayer.armor[num].stack) && (tSPlayer.TPlayer.armor[num].type != item.type))
                                         {
-                                            Logger.Log("{0}({8},{9})修改装备第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.armor[num].Name, tSPlayer.TPlayer.armor[num].netID, tSPlayer.TPlayer.armor[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                            Logger.Log("{0}({8},{9})修改装备第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.armor[num].Name, tSPlayer.TPlayer.armor[num].type, tSPlayer.TPlayer.armor[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                         }
                                         break;
                                     default:
                                         if (num <= 88)
                                         {
                                             num = (short)(num - 79);
-                                            if ((tSPlayer.TPlayer.dye[num].netID != item.netID || num2 != tSPlayer.TPlayer.dye[num].stack) && (tSPlayer.TPlayer.dye[num].netID != item.netID))
+                                            if ((tSPlayer.TPlayer.dye[num].type != item.type || num2 != tSPlayer.TPlayer.dye[num].stack) && (tSPlayer.TPlayer.dye[num].type != item.type))
                                             {
-                                                Logger.Log("{0}({8},{9})修改染料第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.dye[num].Name, tSPlayer.TPlayer.dye[num].netID, tSPlayer.TPlayer.dye[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                Logger.Log("{0}({8},{9})修改染料第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.dye[num].Name, tSPlayer.TPlayer.dye[num].type, tSPlayer.TPlayer.dye[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                             }
 
                                         }
                                         else if (num <= 93)
                                         {
                                             num = (short)(num - 89);
-                                            if ((tSPlayer.TPlayer.miscEquips[num].netID != item.netID || num2 != tSPlayer.TPlayer.miscEquips[num].stack) && (tSPlayer.TPlayer.miscEquips[num].netID != item.netID))
+                                            if ((tSPlayer.TPlayer.miscEquips[num].type != item.type || num2 != tSPlayer.TPlayer.miscEquips[num].stack) && (tSPlayer.TPlayer.miscEquips[num].type != item.type))
                                             {
-                                                Logger.Log("{0}({8},{9})修改时装第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.miscEquips[num].Name, tSPlayer.TPlayer.miscEquips[num].netID, tSPlayer.TPlayer.miscEquips[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                Logger.Log("{0}({8},{9})修改时装第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.miscEquips[num].Name, tSPlayer.TPlayer.miscEquips[num].type, tSPlayer.TPlayer.miscEquips[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                             }
                                         }
 
@@ -145,26 +145,26 @@ namespace Platform
                                         {
 
                                             num = (short)(num - 94);
-                                            if ((tSPlayer.TPlayer.miscDyes[num].netID != item.netID || num2 != tSPlayer.TPlayer.miscDyes[num].stack) && (tSPlayer.TPlayer.miscDyes[num].netID != item.netID))
+                                            if ((tSPlayer.TPlayer.miscDyes[num].type != item.type || num2 != tSPlayer.TPlayer.miscDyes[num].stack) && (tSPlayer.TPlayer.miscDyes[num].type != item.type))
                                             {
-                                                Logger.Log("{0}({8},{9})修改的时装染料第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.miscDyes[num].Name, tSPlayer.TPlayer.miscDyes[num].netID, tSPlayer.TPlayer.miscDyes[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                Logger.Log("{0}({8},{9})修改的时装染料第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.miscDyes[num].Name, tSPlayer.TPlayer.miscDyes[num].type, tSPlayer.TPlayer.miscDyes[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                             }
                                         }
 
                                         else if (num <= 138)
                                         {
                                             num = (short)(num - 99);
-                                            if (tSPlayer.TPlayer.bank.item[num].netID != item.netID || num2 != tSPlayer.TPlayer.bank.item[num].stack)
+                                            if (tSPlayer.TPlayer.bank.item[num].type != item.type || num2 != tSPlayer.TPlayer.bank.item[num].stack)
                                             {
-                                                Logger.Log("{0}({8},{9})修改猪罐第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank.item[num].Name, tSPlayer.TPlayer.bank.item[num].netID, tSPlayer.TPlayer.bank.item[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                Logger.Log("{0}({8},{9})修改猪罐第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank.item[num].Name, tSPlayer.TPlayer.bank.item[num].type, tSPlayer.TPlayer.bank.item[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                             }
                                         }
                                         else if (num <= 178)
                                         {
                                             num = (short)(num - 139);
-                                            if (tSPlayer.TPlayer.bank2.item[num].netID != item.netID || num2 != tSPlayer.TPlayer.bank2.item[num].stack)
+                                            if (tSPlayer.TPlayer.bank2.item[num].type != item.type || num2 != tSPlayer.TPlayer.bank2.item[num].stack)
                                             {
-                                                Logger.Log("{0}({8},{9})修改保险箱第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank2.item[num].Name, tSPlayer.TPlayer.bank2.item[num].netID, tSPlayer.TPlayer.bank2.item[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                Logger.Log("{0}({8},{9})修改保险箱第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank2.item[num].Name, tSPlayer.TPlayer.bank2.item[num].type, tSPlayer.TPlayer.bank2.item[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                             }
                                         }
                                         else
@@ -172,7 +172,7 @@ namespace Platform
                                             switch (num)
                                             {
                                                 case 179:
-                                                    Logger.Log("{0}({7},{8})修改垃圾桶{1}({2})×{3}为{4}({5})×{6}", args.MsgID, tSPlayer.Name, tSPlayer.TPlayer.trashItem.Name, tSPlayer.TPlayer.trashItem.netID, tSPlayer.TPlayer.trashItem.stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                    Logger.Log("{0}({7},{8})修改垃圾桶{1}({2})×{3}为{4}({5})×{6}", args.MsgID, tSPlayer.Name, tSPlayer.TPlayer.trashItem.Name, tSPlayer.TPlayer.trashItem.type, tSPlayer.TPlayer.trashItem.stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                                     break;
                                                 case 180:
                                                 case 181:
@@ -215,18 +215,18 @@ namespace Platform
                                                 case 218:
                                                 case 219:
                                                     num = (short)(num - 180);
-                                                    if (tSPlayer.TPlayer.bank3.item[num].netID != item.netID || num2 != tSPlayer.TPlayer.bank3.item[num].stack)
+                                                    if (tSPlayer.TPlayer.bank3.item[num].type != item.type || num2 != tSPlayer.TPlayer.bank3.item[num].stack)
                                                     {
-                                                        Logger.Log("{0}({8},{9})修改护卫熔炉第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank3.item[num].Name, tSPlayer.TPlayer.bank3.item[num].netID, tSPlayer.TPlayer.bank3.item[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                        Logger.Log("{0}({8},{9})修改护卫熔炉第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank3.item[num].Name, tSPlayer.TPlayer.bank3.item[num].type, tSPlayer.TPlayer.bank3.item[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                                     }
                                                     break;
                                                 default:
                                                     try
                                                     {
                                                         num = (short)(num - 220);
-                                                        if (tSPlayer.TPlayer.bank4.item[num].netID != item.netID || num2 != tSPlayer.TPlayer.bank4.item[num].stack)
+                                                        if (tSPlayer.TPlayer.bank4.item[num].type != item.type || num2 != tSPlayer.TPlayer.bank4.item[num].stack)
                                                         {
-                                                            Logger.Log("{0}({8},{9})修改虚空袋第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank4.item[num].Name, tSPlayer.TPlayer.bank4.item[num].netID, tSPlayer.TPlayer.bank4.item[num].stack, item.Name, item.netID, num2, tSPlayer.TileX, tSPlayer.TileY);
+                                                            Logger.Log("{0}({8},{9})修改虚空袋第{1}格{2}({3})×{4}为{5}({6})×{7}", args.MsgID, tSPlayer.Name, num, tSPlayer.TPlayer.bank4.item[num].Name, tSPlayer.TPlayer.bank4.item[num].type, tSPlayer.TPlayer.bank4.item[num].stack, item.Name, item.type, num2, tSPlayer.TileX, tSPlayer.TileY);
                                                         }
                                                         break;
                                                     }
@@ -485,13 +485,14 @@ namespace Platform
                     }
 
                     Item item4 = new();
+                    WorldItem worldItem = new(); // reLogic最新出品：震撼美味！Poooo如是说道
                     item4.netDefaults(num123);
                     item4.Prefix(prefixWeWant3);
                     item4.stack = stack5;
-                    item4.velocity = velocity3;
-                    item4.active = true;
-                    item4.playerIndexTheItemIsReservedFor = Main.myPlayer;
-                    item4.timeLeftInWhichTheItemCannotBeTakenByEnemies =
+                    worldItem.velocity = velocity3;
+                    // item4.active更新为只读参数了 只能get到 不能set了
+                    worldItem.playerIndexTheItemIsReservedFor = Main.myPlayer;
+                    worldItem.timeLeftInWhichTheItemCannotBeTakenByEnemies =
                         timeLeftInWhichTheItemCannotBeTakenByEnemies;
                     Logger.Log("{0}坐标({1},{2})在({3},{4})掉落物品{5}({6})×{7}", args.MsgID, tSPlayer.Name,
                         tSPlayer.TileX, tSPlayer.TileY, vec.ToTileCoordinates().X, vec.ToTileCoordinates().Y,
@@ -510,13 +511,14 @@ namespace Platform
                         short type2 = binaryReader4.ReadInt16();
                         Item item3 = new();
                         item3.netDefaults(type2);
-                        if (Main.chest[num10].item[b].netID != item3.netID || num11 != Main.chest[num10].item[b].stack)
+                        if (Main.chest[num10].item[b].type != item3.type || num11 != Main.chest[num10].item[b].stack)
                         {
                             Logger.Log("{0}修改箱子({1},{2})第{3}格{4}({5})×{6}为{7}({8})×{9}", args.MsgID, tSPlayer.Name, Main.chest[num10].x, Main.chest[num10].y, b + 1, Main.chest[num10].item[b].Name, Main.chest[num10].item[b].type, Main.chest[num10].item[b].stack, item3.Name, item3.type, num11);
                         }
                         return;
                     }
-                //case PacketTypes.PlayerUpdate:
+                //case PacketTypes.PlayerUpdate: // 这串呗cai注释成滚木了 我感觉是追踪物品？玩家物品使用 
+                // // 不过挂钩了PlayerUpdate 有点奇奇怪怪 我不知道这是读哪个包 如果是13号，，那很吃性能了
                 //    {
                 //        using (BinaryReader binaryReader5 = new BinaryReader(new MemoryStream(args.Msg.readBuffer, args.Index, args.Length)))
                 //        {
@@ -529,14 +531,14 @@ namespace Platform
                 //            binaryReader5.ReadVector2();
                 //            Item item4 = new Item();
                 //            item4.netDefaults(tSPlayer.TPlayer.inventory[b2].type);
-                //            if (item4 != null && item4.netID != 0 && controlSet.IsUsingItem)
+                //            if (item4 != null && item4.type != 0 && controlSet.IsUsingItem)
                 //            {
                 //                string name = tSPlayer.TPlayer.inventory[b2].Name;
                 //                foreach (string text in 追踪物品表)
                 //                {
-                //                    if (name == text || tSPlayer.TPlayer.inventory[b2].netID.ToString() == text)
+                //                    if (name == text || tSPlayer.TPlayer.inventory[b2].type.ToString() == text)
                 //                    {
-                //                        Loger.Log("{0} 使用了 {1} ({2}) 在 ({3},{4})", tSPlayer.Name, name, tSPlayer.TPlayer.inventory[b2].netID, tSPlayer.TileX, tSPlayer.TileY);
+                //                        Loger.Log("{0} 使用了 {1} ({2}) 在 ({3},{4})", tSPlayer.Name, name, tSPlayer.TPlayer.inventory[b2].type, tSPlayer.TileX, tSPlayer.TileY);
                 //                        break;
                 //                    }
                 //                }
@@ -644,23 +646,24 @@ namespace Platform
                         Logger.Log("{0}坐标({1},{2})放置物品框({3},{4})物品{5}({6})×{7}", args.MsgID, tSPlayer.Name, tSPlayer.TileX, tSPlayer.TileY, num23, num24, item6.Name, num25, num26);
                         return;
                     }
-                case PacketTypes.TileEntityDisplayDollItemSync:
+                case PacketTypes.TileEntityDisplayDollItemSync: // 模特 物品同步 检测
                     {
                         using BinaryReader binaryReader10 = new(new MemoryStream(args.Msg.readBuffer, args.Index, args.Length));
+                        // 好奇怪的行为 这样直接读真的好吗（一点维护性都没有的说
                         binaryReader10.ReadByte();
                         int key = binaryReader10.ReadInt32();
                         int num27 = binaryReader10.ReadByte();
                         bool flag = false;
-                        if (num27 >= 8)
+                        if (num27 >= 9) // 新版 _equip 长度为 9
                         {
                             flag = true;
-                            num27 -= 8;
+                            num27 -= 9; // 新版 _equip 长度为 9
                         }
                         Item item7 = new();
                         Item item8;
                         if (TileEntity.ByID.TryGetValue(key, out TileEntity? value) && value is TEDisplayDoll tEDisplayDoll)
                         {
-                            item8 = tEDisplayDoll._items[num27];
+                            item8 = tEDisplayDoll._equip[num27]; // 旧版 _items 长度为 8，而新版 _equip 长度为 9
                             if (flag)
                             {
                                 item8 = tEDisplayDoll._dyes[num27];
@@ -671,7 +674,7 @@ namespace Platform
                             item7.SetDefaults(defaults);
                             item7.stack = stack;
                             item7.Prefix(prefixWeWant5);
-                            Logger.Log("{0}坐标({1},{2})修改模特({3},{4})物品{5}({6})×{7}为{8}({9})×{10}", args.MsgID, tSPlayer.Name, tSPlayer.TileX, tSPlayer.TileY, tEDisplayDoll.Position.X, tEDisplayDoll.Position.Y, item8.Name, item8.netID, item8.stack, item7.Name, item7.netID, item7.stack);
+                            Logger.Log("{0}坐标({1},{2})修改模特({3},{4})物品{5}({6})×{7}为{8}({9})×{10}", args.MsgID, tSPlayer.Name, tSPlayer.TileX, tSPlayer.TileY, tEDisplayDoll.Position.X, tEDisplayDoll.Position.Y, item8.Name, item8.type, item8.stack, item7.Name, item7.type, item7.stack);
                         }
                         return;
                     }
@@ -702,7 +705,7 @@ namespace Platform
                         item9.SetDefaults(defaults2);
                         item9.stack = stack2;
                         item9.Prefix(prefixWeWant6);
-                        Logger.Log("{0}坐标({1},{2})修改衣帽架({3},{4})物品{5}({6})×{7}为{8}({9})×{10}", args.MsgID, tSPlayer.Name, tSPlayer.TileX, tSPlayer.TileY, tEHatRack.Position.X, tEHatRack.Position.Y, item10.Name, item10.netID, item10.stack, item9.Name, item9.netID, item9.stack);
+                        Logger.Log("{0}坐标({1},{2})修改衣帽架({3},{4})物品{5}({6})×{7}为{8}({9})×{10}", args.MsgID, tSPlayer.Name, tSPlayer.TileX, tSPlayer.TileY, tEHatRack.Position.X, tEHatRack.Position.Y, item10.Name, item10.type, item10.stack, item9.Name, item9.type, item9.stack);
                         return;
                     }
             }
